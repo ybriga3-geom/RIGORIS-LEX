@@ -129,6 +129,25 @@ html[lang="ar"] .brand-main{ font-family:'Amiri',serif !important; letter-spacin
 .brand{ color:var(--wine-deep); }
 /* sur fond sombre (pied de page) : version claire */
 .footer-brand .brand-main{ color:#fff; }
+
+/* ==========================================================================
+   PAGE PLATEFORMES — 4 cartes, 2 par ligne
+   ========================================================================== */
+.platform-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:24px;
+}
+.platform-card{ display:flex; flex-direction:column; }
+.platform-card .pc-link{ margin-top:auto; }
+
+@media (max-width:700px){
+  .platform-grid{ grid-template-columns:1fr; }
+}
+
+
+
+
 .footer-brand .brand-sub{ color:var(--brass-lt); }
 /* le médaillon (bleu nuit + ambre) reste lisible sur fond clair comme sombre */
 .footer-brand::before{ filter:drop-shadow(0 0 0 1px rgba(232,163,23,.4)); }
