@@ -20,6 +20,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* bio de l'équipe (afficher / masquer) */
+  document.querySelectorAll('.team-toggle').forEach(function (btn) {
+    var bio = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!bio) return;
+    btn.addEventListener('click', function () {
+      var open = bio.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? btn.dataset.open : btn.dataset.closed;
+    });
+  });
+
   /* accordéon des expertises */
   document.querySelectorAll('.sr-head').forEach(function (head) {
     head.setAttribute('aria-expanded', 'false');
